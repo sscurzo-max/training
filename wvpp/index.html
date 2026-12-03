@@ -242,9 +242,8 @@ function render(){
   const tint = s.tint ? ` style="--tint:${s.tint}"` : "";
   let h = "";
   if (s.t === "welcome") {
-    h = `<div class="hero"><div class="logo" role="img" aria-label="Bobboi Natural Gelato" style="--logo:url(${LOGO})"></div><h1>Workplace Violence Prevention</h1><p>A training on how we keep each other safe at Bobboi.</p></div>
+    h = `<div class="hero"><div class="logo" role="img" aria-label="Bobboi Natural Gelato" style="--logo:url(${LOGO})"></div><h1>Workplace Violence Prevention</h1><p>Required California training: how to recognize, prevent and report violence at work.</p></div>
     <div class="meta"><div><b>~15 min</b>paid time</div><div><b>${qCount()}</b>questions</div><div><b>1×</b>a year</div></div>
-    <p class="small" style="text-align:center;margin-top:14px">Required by California law.</p>
     <div class="foot"><button class="btn" onclick="go(1)">Let's start</button></div>`;
   } else if (s.t === "about") {
     const locs = ["Mission Beach","La Jolla","Little Italy","Production"], roles = ["Team member","Supervisor or Manager"];
