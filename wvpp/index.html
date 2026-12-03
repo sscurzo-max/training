@@ -308,7 +308,9 @@ function wire(s){
   if (s.t === "q") {
     const btn = document.getElementById("chk"), opts = [...main.querySelectorAll(".opt")];
     if (S.solved[s.q]) { btn.onclick = () => go(1); return; }
-    opts.forEach(o => o.onclick = () => { opts.forEach(x=>x.classList.remove("sel","wrong")); o.classList.add("sel"); S.sel = +o.dataset.j; btn.disabled = false; });
+    let pending = null; // wrong answer whose "Not quite" sheet is still open
+    const clearWrong = () => { if (!pending) return; hideSheet(); pending.classList.remove("wrong","sel"); pending.classList.add("dim"); pending.disabled = true; pending = null; };
+    opts.forEach(o => o.onclick = () => { if (S.solved[s.q] || o.disabled) return; clearWrong(); opts.forEach(x=>x.classList.remove("sel")); o.classList.add("sel"); S.sel = +o.dataset.j; btn.disabled = false; });
     btn.onclick = () => {
       const o = opts[S.sel];
       if (S.sel === s.a) {
@@ -317,7 +319,8 @@ function wire(s){
         showSheet("ok", pick(["Nice one! 🎉","Exactly right!","You got it! ✨"]), s.f, "Continue", () => go(1));
       } else {
         o.classList.remove("sel"); o.classList.add("wrong");
-        showSheet("no", "Not quite", s.f, "Try again", () => { hideSheet(); o.classList.remove("wrong"); o.classList.add("dim"); o.disabled = true; S.sel = null; btn.disabled = true; });
+        pending = o; S.sel = null; btn.disabled = true;
+        showSheet("no", "Not quite", s.f, "Try again", clearWrong);
       }
     };
   }
