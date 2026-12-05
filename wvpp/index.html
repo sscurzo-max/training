@@ -242,7 +242,7 @@ function render(){
   const tint = s.tint ? ` style="--tint:${s.tint}"` : "";
   let h = "";
   if (s.t === "welcome") {
-    h = `<div class="hero"><div class="logo" role="img" aria-label="Bobboi Natural Gelato" style="--logo:url(${LOGO})"></div><h1>Workplace Violence Prevention</h1><p>Required California training: how to recognize, prevent and report violence at work.</p></div>
+    h = `<div class="hero"><div class="logo" role="img" aria-label="Bobboi Natural Gelato" style="--logo:url(${LOGO})"></div><h1>Workplace Violence Prevention</h1><p>Required California training: how to recognize, prevent and report violence at work.</p><p>The full Workplace Violence Prevention Plan, the Employee Handbook and all our policies are online at <a href='https://www.bobboi.com/bobboistaffresources' target='_blank' rel='noopener'><b>bobboi.com/bobboistaffresources</b></a>.</p></div>
     <div class="meta"><div><b>~15 min</b>paid time</div><div><b>${qCount()}</b>questions</div><div><b>1×</b>a year</div></div>
     <div class="foot"><button class="btn" onclick="go(1)">Let's start</button></div>`;
   } else if (s.t === "about") {
