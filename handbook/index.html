@@ -444,7 +444,7 @@ function render(){
   const tint = s.tint ? ` style="--tint:${s.tint}"` : "";
   let h = "";
   if (s.t === "welcome") {
-    h = `<div class="hero"><div class="logo" role="img" aria-label="Bobboi Natural Gelato" style="--logo:url(${LOGO})"></div><h1>Employee Handbook</h1><p>Our main rules and policies for the shops, with short questions. At the end you sign the acknowledgement.</p><p>The full Employee Handbook and all our policies are online at ${LINK}. You can open them at any time.</p></div>
+    h = `<div class="hero"><div class="logo" role="img" aria-label="Bobboi Natural Gelato" style="--logo:url(${LOGO})"></div><h1>Employee Handbook</h1><p>Our main rules and policies for the shops, with short questions. At the end you sign the acknowledgement.</p><p>The full Employee Handbook and all our policies are online at ${LINK}.</p></div>
     <div class="meta"><div><b>~30 min</b>paid time</div><div><b>${LN}</b>lessons</div><div><b>${QN}</b>questions</div></div>
     <p class="small" style="text-align:center;margin:14px 0 0">You move on only with the right answer. If you get one wrong, you'll see why and try again.</p>
     <div class="foot"><button class="btn" onclick="go(1)">Let's start</button></div>`;
