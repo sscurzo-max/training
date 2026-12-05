@@ -468,7 +468,7 @@ function render(){
     <div class="foot"><button class="btn" id="chk" ${solved?"":"disabled"}>${solved?"Continue":"Check"}</button></div>`;
   } else if (s.t === "questions") {
     h = `<span class="kicker">Almost done</span><h2>Any questions about the Handbook or the policies?</h2>
-    <textarea id="qa" placeholder="Optional. Simone will answer by email within 48 hours.">${esc(S.question)}</textarea>
+    <textarea id="qa" placeholder="Optional. We will answer by email within 48 hours.">${esc(S.question)}</textarea>
     <p class="small">The full documents are always at ${LINK}.</p>
     <div class="foot"><button class="btn" onclick="go(1)">Continue</button></div>`;
   } else if (s.t === "ack") {
