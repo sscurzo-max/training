@@ -8,7 +8,8 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --g:#33552F; --g-2:#4E7A47; --g-dark:#22391F; --g-soft:#DDF2D3; --g-pale:#F0F9EC;
+  --g:#2B3FCF; --g-2:#4A5CE0; --g-dark:#1C2A94; --g-soft:#DDE2FB; --g-pale:#EEF1FD;
+  --ok:#33552F; --ok-soft:#DDF2D3; /* risposta giusta: resta verde */
   --cream:#FBF7EE; --ink:#141414; --muted:#6B6B6B; --line:#E6DFD0;
   --yellow:#FFF4B8; --peach:#FFE3CC; --sky:#D8E6FA; --mint:#D3F0EC; --lav:#EBDDF7; --rose:#FCDDEB;
   --red:#C2463A; --red-soft:#FAD4CF;
@@ -31,7 +32,7 @@ h1,h2{font-weight:700;letter-spacing:-.01em;color:var(--ink);margin:0}
 h1{font-size:32px;line-height:1.1}
 h2{font-size:26px;line-height:1.15;margin:6px 0 18px}
 .kicker{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);background:var(--tint,var(--g-soft));padding:6px 10px;border-radius:99px;align-self:flex-start}
-.lesson{background:#fff;border-radius:22px;padding:20px;box-shadow:0 1px 0 var(--line),0 8px 24px rgba(51,85,47,.06)}
+.lesson{background:#fff;border-radius:22px;padding:20px;box-shadow:0 1px 0 var(--line),0 8px 24px rgba(43,63,207,.07)}
 .lesson p{margin:0 0 12px}
 .pts{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px}
 .pts li{display:flex;gap:12px;align-items:flex-start}
@@ -48,8 +49,8 @@ h2{font-size:26px;line-height:1.15;margin:6px 0 18px}
 .opt .k{flex:none;width:32px;height:32px;border-radius:10px;background:var(--cream);border:2px solid var(--line);display:grid;place-items:center;font-weight:700;font-size:14px;color:var(--muted);transition:all .2s}
 .opt.sel{border-color:var(--ink)}
 .opt.sel .k{background:var(--ink);border-color:var(--ink);color:#fff}
-.opt.right{border-color:var(--g);background:var(--g-soft)}
-.opt.right .k{background:var(--g);border-color:var(--g);color:#fff}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.right .k{background:var(--ok);border-color:var(--ok);color:#fff}
 .opt.wrong{border-color:var(--red);background:var(--red-soft);animation:shake .4s}
 .opt.wrong .k{background:var(--red);border-color:var(--red);color:#fff}
 .opt.dim{opacity:.45}
@@ -84,14 +85,14 @@ a.btn{display:block;text-align:center;text-decoration:none}
 .sheet{position:fixed;left:0;right:0;bottom:0;transform:translateY(110%);transition:transform .38s cubic-bezier(.2,.8,.2,1);z-index:20}
 .sheet.show{transform:none}
 .sheet .in{max-width:460px;margin:0 auto;border-radius:26px 26px 0 0;padding:22px 20px calc(20px + env(safe-area-inset-bottom));box-shadow:0 -10px 30px rgba(0,0,0,.08)}
-.sheet.ok .in{background:var(--g-soft)}
+.sheet.ok .in{background:var(--ok-soft)}
 .sheet.no .in{background:var(--red-soft)}
 .sheet h3{margin:0 0 6px;font-weight:700;letter-spacing:-.01em;font-size:22px}
 .sheet.no h3{color:var(--red)}
 .sheet p{margin:0 0 16px}
 .sheet.no .btn{background:var(--red);box-shadow:0 4px 0 #8E2F26}
 .done{align-items:stretch;justify-content:center;text-align:left}
-.tasks{background:#fff;border-radius:22px;padding:8px 20px;box-shadow:0 1px 0 var(--line),0 8px 24px rgba(51,85,47,.06);margin:8px 0 0}
+.tasks{background:#fff;border-radius:22px;padding:8px 20px;box-shadow:0 1px 0 var(--line),0 8px 24px rgba(43,63,207,.07);margin:8px 0 0}
 .task{display:flex;align-items:center;gap:14px;padding:15px 0;border-bottom:1px solid #F0EADF;color:var(--muted);transition:color .3s}
 .task:last-child{border-bottom:none}
 .task.active,.task.ok{color:var(--ink)}
@@ -533,7 +534,7 @@ function hideSheet(){ sheet.className = "sheet"; }
 function pick(a){ return a[Math.floor(Math.random()*a.length)]; }
 function burst(n){
   const c = document.createElement("div"); c.className = "confetti"; document.body.appendChild(c);
-  const col = ["#33552F","#4E7A47","#DDF2D3","#FFF4B8","#FAD4CF","#D8E6FA","#D3F0EC","#EBDDF7"];
+  const col = ["#2B3FCF","#4A5CE0","#DDE2FB","#FFF4B8","#FAD4CF","#D8E6FA","#D3F0EC","#EBDDF7"];
   for (let i=0;i<n;i++){ const e=document.createElement("i"); e.style.left=Math.random()*100+"%"; e.style.background=col[i%col.length]; e.style.animationDuration=(1.4+Math.random()*1.4)+"s"; e.style.animationDelay=Math.random()*.3+"s"; c.appendChild(e); }
   setTimeout(()=>c.remove(), 3500);
 }
