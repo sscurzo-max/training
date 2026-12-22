@@ -88,9 +88,14 @@ a.btn{display:block;text-align:center;text-decoration:none}
 .meta{display:flex;gap:8px;justify-content:center;margin:22px 0 4px}
 .meta div{background:#fff;border-radius:16px;padding:12px 14px;font-size:14px;color:var(--muted);text-align:center;flex:1;min-width:0;box-shadow:0 1px 0 var(--line)}
 .meta b{display:block;font-size:20px;color:var(--ink);font-weight:700;letter-spacing:-.01em}
-.sheet{position:fixed;left:0;right:0;bottom:0;transform:translateY(110%);transition:transform .38s cubic-bezier(.2,.8,.2,1);z-index:20}
-.sheet.show{transform:none}
-.sheet .in{max-width:460px;margin:0 auto;border-radius:26px 26px 0 0;padding:22px 20px calc(20px + env(safe-area-inset-bottom));box-shadow:0 -10px 30px rgba(0,0,0,.08)}
+/* riquadro al centro dopo ogni risposta (Simone, 22/12/2026) */
+.sheet{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(20,20,20,.55);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s;z-index:20}
+.sheet.show{opacity:1;visibility:visible}
+.sheet .in{width:100%;max-width:420px;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow:auto;border-radius:26px;padding:24px 20px 22px;box-shadow:0 16px 50px rgba(0,0,0,.25);transform:scale(.94);transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.sheet.show .in{transform:none}
+.sheet .ans{display:none;background:var(--g-soft);border:2px solid var(--g);border-radius:16px;padding:12px 14px;margin:0 0 14px;font-weight:700}
+.sheet .ans small{display:block;font-size:13px;font-weight:500;color:var(--g-dark);margin-bottom:2px}
+.sheet.no .ans{display:block}
 .sheet.ok .in{background:var(--g-soft)}
 .sheet.no .in{background:var(--red-soft)}
 .sheet h3{margin:0 0 6px;font-weight:700;letter-spacing:-.01em;font-size:22px}
@@ -136,7 +141,7 @@ a{color:var(--g-dark)}
   </header>
   <main id="main"></main>
 </div>
-<div class="sheet" id="sheet"><div class="in"><h3 id="sh-t"></h3><p id="sh-p"></p><button class="btn" id="sh-b"></button></div></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-t"><div class="in"><h3 id="sh-t"></h3><div class="ans"><small>The right answer:</small><span id="sh-a"></span></div><p id="sh-p"></p><button class="btn" id="sh-b"></button></div></div>
 
 <script>
 const SAVE_URL = "https://script.google.com/macros/s/AKfycbweJD2Ox_-uD1A_eOlxPY_Pg92YJdj5KdWNi1XdXe8ckfp-Ceq6JB9oCnXZ_3gT3X8w/exec";
@@ -328,11 +333,11 @@ function wire(s){
         o.classList.remove("sel"); o.classList.add("wrong");
         // Simone, 22/12/2026: chi sbaglia vede subito la risposta giusta e la spiegazione (solo in questo corso)
         const right = opts[s.a], why = s.f;
+        document.getElementById("sh-a").innerHTML = s.o[s.a];
         right.classList.add("right"); opts.forEach(x => { x.disabled = true; if (x !== o && x !== right) x.classList.add("dim"); });
         S.sel = null; btn.disabled = true;
         nextVersion(s); // subito, cosi' cambia anche se si torna indietro con la freccia
         showSheet("no", "Not quite", why + "\n\nNow read the lesson again. Then you'll get a different question on the same topic.", "Back to the lesson", backToLesson);
-        keepVisible(o, right);
       }
     };
   }
@@ -379,15 +384,18 @@ function runTasks(){
   if (!S.sent) setTimeout(send, 400);
 }
 
-function showSheet(kind, t, p, b, fn){ sheet.className = "sheet show " + kind; document.getElementById("sh-t").textContent = t; document.getElementById("sh-p").textContent = p; const bt = document.getElementById("sh-b"); bt.textContent = b; bt.onclick = fn; }
-function hideSheet(){ sheet.className = "sheet"; main.style.paddingBottom = ""; }
-// il pannello in basso non deve coprire la risposta giusta: spazio sotto e scorrimento quanto basta
-function keepVisible(a, b){
-  const h = sheet.offsetHeight; main.style.paddingBottom = (h + 24) + "px";
-  const y = Math.max(a.getBoundingClientRect().bottom, b.getBoundingClientRect().bottom) - (innerHeight - h - 12);
-  const top = Math.min(b.getBoundingClientRect().top, y > 0 ? 1e9 : 0) - 70; // mai la giusta sotto la barra in alto
-  if (y > 0) window.scrollBy({top: Math.min(y, Math.max(top, 0)), behavior: "smooth"});
+let READ_MS = 3000; // dopo un errore il pulsante si attiva dopo tre secondi, per far leggere (Simone, 22/12/2026)
+let readTimer = null;
+function showSheet(kind, t, p, b, fn){
+  sheet.className = "sheet show " + kind;
+  document.getElementById("sh-t").textContent = t; document.getElementById("sh-p").textContent = p;
+  const bt = document.getElementById("sh-b"); bt.textContent = b; bt.onclick = fn;
+  sheet.firstElementChild.scrollTop = 0; clearTimeout(readTimer);
+  if (document.activeElement) document.activeElement.blur();
+  bt.disabled = kind === "no" && READ_MS > 0;
+  if (bt.disabled) readTimer = setTimeout(() => { bt.disabled = false; }, READ_MS);
 }
+function hideSheet(){ clearTimeout(readTimer); sheet.className = "sheet"; }
 function pick(a){ return a[Math.floor(Math.random()*a.length)]; }
 function burst(n){
   const c = document.createElement("div"); c.className = "confetti"; document.body.appendChild(c);
