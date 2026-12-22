@@ -95,7 +95,7 @@ a.btn{display:block;text-align:center;text-decoration:none}
 .sheet.no .in{background:var(--red-soft)}
 .sheet h3{margin:0 0 6px;font-weight:700;letter-spacing:-.01em;font-size:22px}
 .sheet.no h3{color:var(--red)}
-.sheet p{margin:0 0 16px}
+.sheet p{margin:0 0 16px;white-space:pre-line}
 .sheet.no .btn{background:var(--red);box-shadow:0 4px 0 #8E2F26}
 .done{align-items:stretch;justify-content:center;text-align:left}
 .tasks{background:#fff;border-radius:22px;padding:8px 20px;box-shadow:0 1px 0 var(--line),0 8px 24px rgba(51,85,47,.06);margin:8px 0 0}
@@ -326,10 +326,13 @@ function wire(s){
         showSheet("ok", pick(["Nice one! 🎉","Exactly right!","You got it! ✨"]), s.f, "Continue", () => go(1));
       } else {
         o.classList.remove("sel"); o.classList.add("wrong");
-        // niente risposta giusta e niente spiegazione: suggerirebbero la risposta
-        opts.forEach(x => x.disabled = true); S.sel = null; btn.disabled = true;
+        // Simone, 22/12/2026: chi sbaglia vede subito la risposta giusta e la spiegazione (solo in questo corso)
+        const right = opts[s.a], why = s.f;
+        right.classList.add("right"); opts.forEach(x => { x.disabled = true; if (x !== o && x !== right) x.classList.add("dim"); });
+        S.sel = null; btn.disabled = true;
         nextVersion(s); // subito, cosi' cambia anche se si torna indietro con la freccia
-        showSheet("no", "Not quite", "Read the lesson again. Then you'll get a different question on the same topic.", "Back to the lesson", backToLesson);
+        showSheet("no", "Not quite", why + "\n\nNow read the lesson again. Then you'll get a different question on the same topic.", "Back to the lesson", backToLesson);
+        keepVisible(o, right);
       }
     };
   }
@@ -377,7 +380,14 @@ function runTasks(){
 }
 
 function showSheet(kind, t, p, b, fn){ sheet.className = "sheet show " + kind; document.getElementById("sh-t").textContent = t; document.getElementById("sh-p").textContent = p; const bt = document.getElementById("sh-b"); bt.textContent = b; bt.onclick = fn; }
-function hideSheet(){ sheet.className = "sheet"; }
+function hideSheet(){ sheet.className = "sheet"; main.style.paddingBottom = ""; }
+// il pannello in basso non deve coprire la risposta giusta: spazio sotto e scorrimento quanto basta
+function keepVisible(a, b){
+  const h = sheet.offsetHeight; main.style.paddingBottom = (h + 24) + "px";
+  const y = Math.max(a.getBoundingClientRect().bottom, b.getBoundingClientRect().bottom) - (innerHeight - h - 12);
+  const top = Math.min(b.getBoundingClientRect().top, y > 0 ? 1e9 : 0) - 70; // mai la giusta sotto la barra in alto
+  if (y > 0) window.scrollBy({top: Math.min(y, Math.max(top, 0)), behavior: "smooth"});
+}
 function pick(a){ return a[Math.floor(Math.random()*a.length)]; }
 function burst(n){
   const c = document.createElement("div"); c.className = "confetti"; document.body.appendChild(c);
